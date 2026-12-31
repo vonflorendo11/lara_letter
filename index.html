@@ -44,7 +44,10 @@
         const raw = atob(fragment.replace(/-/g, '+').replace(/_/g, '/') + '=');
         const key = await crypto.subtle.importKey('raw', Uint8Array.from(raw, c => c.charCodeAt(0)),
           'AES-GCM', false, ['decrypt']);
-        const response = await fetch('./gift.bin', {referrerPolicy:'no-referrer'});
+        const response = await fetch('./gift.bin?v=4dc94d1c2ab8', {
+          cache: 'no-cache',
+          referrerPolicy: 'no-referrer'
+        });
         if (!response.ok) throw Error('Download failed');
         const gift = new Uint8Array(await response.arrayBuffer());
         const clear = await crypto.subtle.decrypt({name:'AES-GCM', iv:gift.subarray(0,12)}, key, gift.subarray(12));
