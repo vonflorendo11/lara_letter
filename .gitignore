@@ -1,0 +1,7 @@
+*
+!.gitignore
+!.gitattributes
+!.nojekyll
+!index.html
+!gift.bin
+!README.md
